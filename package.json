@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix frontend run dev",
     "start": "npm --prefix frontend start",
     "build": "npm --prefix frontend run build",
-    "server": "npm --prefix backend start",
-    "dev:server": "npm --prefix backend run dev",
-    "test:server": "npm --prefix backend test"
+    "server": "cd backend && py -3.11 -m uvicorn app.main:app --host 0.0.0.0 --port 5000",
+    "dev:server": "cd backend && py -3.11 -m uvicorn app.main:app --host 0.0.0.0 --port 5000 --reload",
+    "test:server": "cd backend && py -3.11 -m pytest tests_py -q"
   }
 }

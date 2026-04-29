@@ -41,14 +41,14 @@ An email spam detection platform built as a three-step guided workflow. Paste an
         │                  │
         ▼                  ▼
 ┌──────────────────────────────────────────────────────┐
-│               Express API  (port 5000)               │
+│             FastAPI Service  (port 5000)             │
 │                                                      │
 │  POST /api/analyze                                   │
-│    └─► createJob()  ──► runAnalysisJob() [async]     │
+│    └─► create_job() ──► run_analysis_job() [async]   │
 │              │                │                      │
 │         jobStore           9-stage pipeline loop     │
-│         (Map + EventEmitter)  │                      │
-│                           analyzeEmailText()         │
+│      (dict + async queues)    │                      │
+│                           analyze_email_text()       │
 │                               │                      │
 │                           addHistory()               │
 │                               │                      │
@@ -67,8 +67,8 @@ An email spam detection platform built as a three-step guided workflow. Paste an
 
 1. The browser sends `POST /api/analyze` with the email text and source.
 2. The server creates a job (UUID, queued status) and immediately returns `202 Accepted` with the job ID and stream URL.
-3. `runAnalysisJob` runs asynchronously: it loops through the nine pipeline stages, sleeping for each stage's duration and emitting `stage_start` / `stage_done` events via an in-memory `EventEmitter`.
-4. After all stages complete, `analyzeEmailText` scores the text and the result is persisted to `data/history.json`.
+3. `run_analysis_job` runs asynchronously: it loops through the nine pipeline stages, sleeping for each stage's duration and emitting `stage_start` / `stage_done` events through in-memory async subscriber queues.
+4. After all stages complete, `analyze_email_text` scores the text and the result is persisted to `data/history.json`.
 5. A final `complete` event is emitted with the full result payload.
 6. The frontend, subscribed via `EventSource`, receives every event and drives the UI in real time.
 
@@ -79,26 +79,25 @@ An email spam detection platform built as a three-step guided workflow. Paste an
 ```
 spamshield/
 ├── backend/
-│   ├── index.js                  # Entry point — starts the Express server
+│   ├── main.py                   # Entry point — exposes FastAPI app
+│   ├── requirements.txt          # Python dependencies
 │   ├── data/
 │   │   └── history.json          # Persisted analysis history
-│   └── src/
-│       ├── app.js                # App factory — middleware, routes, error handlers
-│       ├── config/
-│       │   └── env.js            # Environment variables with defaults
-│       ├── middleware/
-│       │   └── errorHandler.js   # 404 and generic error handlers
-│       ├── routes/
-│       │   ├── analyze.js        # POST /api/analyze
-│       │   ├── health.js         # GET  /api/health
-│       │   ├── history.js        # GET  /api/history
-│       │   └── jobs.js           # GET  /api/jobs/:id  +  SSE stream
-│       ├── services/
-│       │   ├── analysisService.js  # Pipeline stages + scoring logic
-│       │   ├── historyStore.js     # JSON file read/write with in-memory cache
-│       │   └── jobStore.js         # In-memory job Map + EventEmitter
-│       └── tests/
-│           └── analysisService.test.js
+│   ├── app/
+│   │   ├── main.py               # FastAPI app factory, middleware, error handlers
+│   │   ├── config.py             # Environment variables with defaults
+│   │   ├── routes/
+│   │   │   ├── analyze.py        # POST /api/analyze
+│   │   │   ├── health.py         # GET  /api/health
+│   │   │   ├── history.py        # GET  /api/history
+│   │   │   └── jobs.py           # GET  /api/jobs/:id  +  SSE stream
+│   │   ├── services/
+│   │   │   └── analysis_service.py  # Pipeline stages + scoring logic
+│   │   └── stores/
+│   │       ├── history_store.py  # JSON file read/write with in-memory cache
+│   │       └── job_store.py      # In-memory jobs + async SSE subscriber queues
+│   └── tests_py/
+│       └── test_analysis_service.py
 │
 └── frontend/
     ├── public/
@@ -123,12 +122,11 @@ spamshield/
 | Layer | Technology |
 |---|---|
 | Frontend | React 18, Recharts |
-| Backend | Node.js, Express 5 |
-| Security | Helmet, express-rate-limit, CORS |
-| Streaming | Server-Sent Events (SSE) via Node `EventEmitter` |
+| Backend | Python 3.10+, FastAPI, Uvicorn |
+| Security | CORS middleware, custom rate limiter, security headers |
+| Streaming | Server-Sent Events (SSE) via async generator + in-memory subscriber queues |
 | Persistence | JSON flat file (`data/history.json`) |
-| Logging | Morgan |
-| Testing | Node.js built-in `node:test` |
+| Testing | Pytest |
 
 ---
 
@@ -137,13 +135,14 @@ spamshield/
 ### Prerequisites
 
 - Node.js 18 or higher
+- Python 3.10 or higher
 
 ### Backend
 
 ```bash
 cd backend
-npm install
-npm run dev
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port 5000 --reload
 ```
 
 The API will be available at `http://localhost:5000`.
@@ -174,7 +173,7 @@ RATE_LIMIT_MAX=120
 
 ```bash
 cd backend
-npm test
+python -m pytest tests_py -q
 ```
 
 ---

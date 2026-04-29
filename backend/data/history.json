@@ -1,5 +1,187 @@
 [
   {
+    "jobId": "2062cdda-3fcd-4e39-b660-5776f19993a5",
+    "verdict": "SPAM",
+    "confidence": 99,
+    "ensemble": 99,
+    "models": {
+      "naive_bayes": {
+        "spam": 99,
+        "ham": 1
+      },
+      "logistic_regression": {
+        "spam": 99,
+        "ham": 1
+      },
+      "svm": {
+        "spam": 99,
+        "ham": 1
+      }
+    },
+    "tokens": [
+      "urgent",
+      "action",
+      "required",
+      "account",
+      "suspended",
+      "hours",
+      "customer",
+      "support",
+      "team",
+      "admin",
+      "update",
+      "notification",
+      "baddomain",
+      "security",
+      "alerts",
+      "xyz",
+      "date",
+      "april",
+      "2026",
+      "dear",
+      "valued",
+      "customer",
+      "writing",
+      "inform"
+    ],
+    "spamSignals": [
+      "urgent",
+      "click",
+      "account",
+      "verify"
+    ],
+    "hamSignals": [
+      "team",
+      "update"
+    ],
+    "source": "gmail",
+    "charCount": 926,
+    "wordCount": 139,
+    "processedAt": "2026-04-29T18:06:33.562686+00:00"
+  },
+  {
+    "jobId": "22ffff84-a3c4-4e9e-805b-dc3cb085a8ff",
+    "verdict": "LEGITIMATE",
+    "confidence": 98,
+    "ensemble": 2,
+    "models": {
+      "naive_bayes": {
+        "spam": 2,
+        "ham": 98
+      },
+      "logistic_regression": {
+        "spam": 1,
+        "ham": 99
+      },
+      "svm": {
+        "spam": 2,
+        "ham": 98
+      }
+    },
+    "tokens": [
+      "sarah",
+      "following",
+      "meeting",
+      "yesterday",
+      "regarding",
+      "project",
+      "timeline",
+      "attached",
+      "updated",
+      "proposal",
+      "revised",
+      "milestones",
+      "discussed",
+      "review",
+      "share",
+      "feedback",
+      "thursday",
+      "looking",
+      "forward",
+      "thoughts",
+      "best",
+      "regards",
+      "michael",
+      "engineering"
+    ],
+    "spamSignals": [
+      "win"
+    ],
+    "hamSignals": [
+      "meeting",
+      "project",
+      "review",
+      "attached",
+      "proposal",
+      "regards"
+    ],
+    "source": "gmail",
+    "charCount": 303,
+    "wordCount": 46,
+    "processedAt": "2026-04-29T18:04:32.171547+00:00"
+  },
+  {
+    "jobId": "2b9009ea-d51e-456a-819c-d8ebfe239dc1",
+    "verdict": "SPAM",
+    "confidence": 99,
+    "ensemble": 99,
+    "models": {
+      "naive_bayes": {
+        "spam": 99,
+        "ham": 1
+      },
+      "logistic_regression": {
+        "spam": 99,
+        "ham": 1
+      },
+      "svm": {
+        "spam": 99,
+        "ham": 1
+      }
+    },
+    "tokens": [
+      "congratulations",
+      "been",
+      "selected",
+      "winner",
+      "000",
+      "000",
+      "prize",
+      "draw",
+      "click",
+      "now",
+      "claim",
+      "free",
+      "cash",
+      "reward",
+      "limited",
+      "time",
+      "offer",
+      "act",
+      "within",
+      "hours",
+      "lose",
+      "prize",
+      "forever",
+      "account"
+    ],
+    "spamSignals": [
+      "free",
+      "winner",
+      "win",
+      "claim",
+      "prize",
+      "click",
+      "offer",
+      "limited"
+    ],
+    "hamSignals": [],
+    "source": "gmail",
+    "charCount": 352,
+    "wordCount": 52,
+    "processedAt": "2026-04-29T18:04:22.551819+00:00"
+  },
+  {
     "jobId": "8c6471fd-c0f4-483b-9033-70af2a7c7b7f",
     "verdict": "LEGITIMATE",
     "confidence": 98,
