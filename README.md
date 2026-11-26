@@ -1,6 +1,13 @@
-# SpamShield
+# 🛡️ SpamShield: FastAPI Edition
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Pytest](https://img.shields.io/badge/Tests-Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 
 An email spam detection platform built as a three-step guided workflow. Paste an email, watch it move through a live processing pipeline, and get a verdict backed by a simulated three-model ensemble (Naïve Bayes, Logistic Regression, SVM).
+
+> This is the **Python/FastAPI rewrite** of [SpamShield](https://github.com/muhammadkumail1/SpamShield), which originally ran on Node.js/Express. The rewrite replaces the Node `EventEmitter` with asyncio queues for SSE, adds in-memory rate limiting and security-header middleware, and includes a pytest suite. `spam.csv` (the public UCI SMS Spam Collection) and `email.csv` are labelled spam/ham datasets for training and evaluating real models.
 
 ---
 
